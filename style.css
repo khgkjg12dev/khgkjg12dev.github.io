@@ -221,3 +221,29 @@ body {
     height: 60px;
   }
 }
+
+/* C455-17 링크 착륙(404.html 안, /i/<코드>) */
+.code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 8px 0;
+}
+.note {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+#copy {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brick);
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+#copy:active {
+  background: var(--brick-dark);
+}
