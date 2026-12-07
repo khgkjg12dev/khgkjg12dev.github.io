@@ -1,0 +1,11 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.khgkjg12.gomoku",
+      "sha256_cert_fingerprints":
+        ["36:66:FC:80:D4:29:17:E5:B1:F2:65:8B:F0:12:BF:BE:18:DF:64:FF:46:A2:78:B1:B3:7B:D2:76:8B:9A:21:C1"]
+    }
+  }
+]
