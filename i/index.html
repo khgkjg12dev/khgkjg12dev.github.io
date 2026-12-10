@@ -37,7 +37,7 @@
         </ul>
       </main>
 
-      <!-- C455-17 자랑·초대 링크 착륙(앱이 없거나 앱 안 브라우저로 열린 때). 이 쪽은 /i/?c=<코드>(200 응답 — 카톡 등 미리보기용). 코드가 없거나 틀리면 코드 줄만 숨김. -->
+      <!-- C455-17 자랑·초대 링크 착륙(앱이 없거나 앱 안 브라우저로 열린 때). 이 쪽은 /i/?/<코드>(서버 url 꼴)·/i/?c=<코드>(200 응답 — 카톡 등 미리보기용). 코드가 없거나 틀리면 코드 줄만 숨김. -->
       <main class="card" id="land">
         <h1>오목판 친구 링크</h1>
         <p>친구가 오목판에서 같이 두자고 보냈어요.</p>
@@ -56,7 +56,10 @@
       </main>
       <script>
         (function () {
-          var q = new URLSearchParams(location.search).get("c") || "";
+          var s = location.search.replace(/^\?/, "");
+          // 꼴: ?/CODE(서버 url) · ?c=CODE · ?c=/CODE
+          var q = s.indexOf("c=") === 0 ? s.slice(2) : s;
+          q = decodeURIComponent(q.split("&")[0]).replace(/^\//, "");
           var c = q.toUpperCase().replace(/-/g, "");
           if (!/^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(c)) {
             document.getElementById("code").hidden = true;
