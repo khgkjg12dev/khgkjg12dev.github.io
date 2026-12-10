@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>오목판 친구 링크</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/assets/gomoku-icon.png" />
+    <link rel="stylesheet" href="/style.css" />
+    <meta property="og:title" content="오목판" />
+    <meta property="og:description" content="친구가 오목판에서 같이 두자고 보냈어요." />
+    <meta property="og:image" content="https://khgkjg12dev.github.io/assets/gomoku-icon.png" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-head">
+        <p class="site-title"><a href="/">khgkjg12dev</a></p>
+      </header>
+
+      <main class="card" id="nf" hidden>
+        <h1>페이지를 찾을 수 없어요</h1>
+        <p lang="ko">주소가 바뀌었거나 없는 페이지예요.</p>
+        <p lang="en">This page doesn't exist, or its address has changed.</p>
+        <ul class="links">
+          <li><a href="/">홈 · Home</a></li>
+          <li>
+            <a href="/gomoku/privacy/"
+              >오목판 개인정보처리방침 · Privacy Policy</a
+            >
+          </li>
+          <li>
+            <a href="/gomoku/terms/">오목판 이용약관 · Terms of Service</a>
+          </li>
+        </ul>
+      </main>
+
+      <!-- C455-17 자랑·초대 링크 착륙(앱이 없거나 앱 안 브라우저로 열린 때). 이 쪽은 /i/?c=<코드>(200 응답 — 카톡 등 미리보기용). 코드가 없거나 틀리면 코드 줄만 숨김. -->
+      <main class="card" id="land">
+        <h1>오목판 친구 링크</h1>
+        <p>친구가 오목판에서 같이 두자고 보냈어요.</p>
+        <p class="code" id="code" aria-label="코드"></p>
+        <p><button type="button" id="copy">코드 복사</button> <span id="copied" hidden>복사했어요</span></p>
+        <ol>
+          <li>오목판 앱을 깔아 주세요.
+            <ul class="links">
+              <li><a id="play" href="https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku">Google Play</a></li>
+              <li><a href="https://apps.apple.com/app/id6825768193">App Store</a></li>
+            </ul>
+          </li>
+          <li>앱에서 친구 화면 → ‘코드로 추가’에 위 코드를 넣어 주세요.</li>
+        </ol>
+        <p class="note">앱이 있는데 이 화면이 보이면 채팅 앱 안 브라우저로 열린 거예요. 앱을 열고 ‘코드로 추가’에 코드를 넣어 주세요.</p>
+      </main>
+      <script>
+        (function () {
+          var q = new URLSearchParams(location.search).get("c") || "";
+          var c = q.toUpperCase().replace(/-/g, "");
+          if (!/^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(c)) {
+            document.getElementById("code").hidden = true;
+            document.getElementById("copy").parentNode.hidden = true;
+            return;
+          }
+          document.getElementById("code").textContent = c.slice(0, 4) + "-" + c.slice(4);
+          document.getElementById("play").href =
+            "https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku&referrer=" +
+            encodeURIComponent("code=" + c);
+          document.getElementById("copy").addEventListener("click", function () {
+            var done = function () { document.getElementById("copied").hidden = false; };
+            if (navigator.clipboard) navigator.clipboard.writeText(c).then(done, function () {});
+          });
+        })();
+      </script>
+
+      <footer class="site-foot">© 2026 khgkjg12</footer>
+    </div>
+  </body>
+</html>
