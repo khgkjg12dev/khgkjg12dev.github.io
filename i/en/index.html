@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gomoku Board friend link</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/assets/gomoku-icon.png" />
+    <link rel="stylesheet" href="/style.css" />
+    <meta property="og:title" content="Gomoku Board" />
+    <meta property="og:description" content="A friend invited you to play on Gomoku Board." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://khgkjg12dev.github.io/assets/og-link-en.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-head">
+        <p class="site-title"><a href="/">khgkjg12dev</a></p>
+      </header>
+
+      <main class="card" id="nf" hidden>
+        <h1>페이지를 찾을 수 없어요</h1>
+        <p lang="ko">주소가 바뀌었거나 없는 페이지예요.</p>
+        <p lang="en">This page doesn't exist, or its address has changed.</p>
+        <ul class="links">
+          <li><a href="/">홈 · Home</a></li>
+          <li>
+            <a href="/gomoku/privacy/"
+              >오목판 개인정보처리방침 · Privacy Policy</a
+            >
+          </li>
+          <li>
+            <a href="/gomoku/terms/">오목판 이용약관 · Terms of Service</a>
+          </li>
+        </ul>
+      </main>
+
+      <!-- C455-17 자랑·초대 링크 착륙(앱이 없거나 앱 안 브라우저로 열린 때). 이 쪽은 /i/?/<코드>(서버 url 꼴)·/i/?c=<코드>(200 응답 — 카톡 등 미리보기용). 코드가 없거나 틀리면 코드 줄만 숨김. -->
+      <main class="card" id="land">
+        <h1>Gomoku Board friend link</h1>
+        <p>A friend invited you to play on Gomoku Board.</p>
+        <p class="code" id="code" aria-label="Code"></p>
+        <p><button type="button" id="copy">Copy code</button> <span id="copied" hidden>Copied</span></p>
+        <ol>
+          <li>Install the Gomoku Board app.
+            <ul class="links">
+              <li><a id="play" href="https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku">Google Play</a></li>
+              <li><a href="https://apps.apple.com/app/id6825768193">App Store</a></li>
+            </ul>
+          </li>
+          <li>In the app, open Friends → ‘Add by code’ and enter the code above.</li>
+        </ol>
+        <p class="note">If you have the app and still see this page, the link opened in your chat app’s browser. Open the app and enter the code in ‘Add by code’.</p>
+      </main>
+      <script>
+        (function () {
+          var s = location.search.replace(/^\?/, "");
+          // 꼴: ?/CODE(서버 url) · ?c=CODE · ?c=/CODE
+          var q = s.indexOf("c=") === 0 ? s.slice(2) : s;
+          q = decodeURIComponent(q.split("&")[0]).replace(/^\//, "");
+          var c = q.toUpperCase().replace(/-/g, "");
+          if (!/^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(c)) {
+            document.getElementById("code").hidden = true;
+            document.getElementById("copy").parentNode.hidden = true;
+            return;
+          }
+          document.getElementById("code").textContent = c.slice(0, 4) + "-" + c.slice(4);
+          document.getElementById("play").href =
+            "https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku&referrer=" +
+            encodeURIComponent("code=" + c);
+          document.getElementById("copy").addEventListener("click", function () {
+            var done = function () { document.getElementById("copied").hidden = false; };
+            if (navigator.clipboard) navigator.clipboard.writeText(c).then(done, function () {});
+          });
+        })();
+      </script>
+
+      <footer class="site-foot">© 2026 khgkjg12</footer>
+    </div>
+  </body>
+</html>
