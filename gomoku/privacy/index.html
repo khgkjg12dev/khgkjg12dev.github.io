@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>오목판 개인정보처리방침 | khgkjg12dev</title>
-    <meta name="description" content="오목판 앱의 개인정보처리방침(시행일 2026년 11월 21일). 한국어·English." />
+    <meta name="description" content="오목판 앱의 개인정보처리방침(시행일 2026년 12월 23일). 한국어·English." />
     <link rel="icon" href="/assets/gomoku-icon.png" />
     <link rel="stylesheet" href="/style.css" />
   </head>
@@ -35,7 +35,7 @@
 
 <section id="ko" lang="ko">
 <h1>오목판 개인정보처리방침</h1>
-<p>시행일: 2026년 11월 21일</p>
+<p>시행일: 2026년 12월 23일</p>
 <p>khgkjg12(이하 "개발자")은 Android·iOS 앱 "오목판"(이하 "앱") 이용자의 개인정보를 소중히 다룹니다. 이 방침은 앱이 어떤 정보를 어떻게 처리하는지 설명합니다.</p>
 
 <h2>1. 온라인 모드와 오프라인 모드</h2>
@@ -44,6 +44,7 @@
   <li>오프라인 모드만 이용하면 개발자 서버로 전송·저장되는 정보가 없습니다.</li>
   <li>온라인 모드를 이용할 때에만 "온라인 모드에서 수집하는 개인정보" 항목의 정보가 서버에 저장됩니다.</li>
   <li>광고("광고 (Google AdMob)" 항목)는 두 경우 모두 표시되며, 광고 관련 정보는 Google이 처리합니다.</li>
+  <li>친구 알림을 받을 수 있도록 앱은 켜질 때 Google Firebase에서 알림 토큰을 받습니다(두 경우 모두, "제3자 제공 및 처리위탁" 항목). 이 토큰은 온라인 모드에 로그인했을 때에만 개발자 서버에 저장됩니다.</li>
 </ul>
 
 <h2>2. 온라인 모드에서 수집하는 개인정보</h2>
@@ -54,17 +55,22 @@
   <tr><td>Apple 계정 식별자 (iOS·Android·웹)</td><td>Apple 로그인 시</td><td>계정 식별 및 로그인 유지</td></tr>
   <tr><td>Apple 로그인 토큰 (iOS·Android·웹, 암호화 보관)</td><td>Apple 로그인 시</td><td>계정 삭제 시 Apple에 로그인 연결 해제(토큰 폐기)를 요청하기 위해서만 사용</td></tr>
   <tr><td>닉네임</td><td>이용자가 직접 입력</td><td>게임방 목록, 대국 화면, 프로필에 표시</td></tr>
-  <tr><td>게임 기록 (착수 좌표, 대국 결과, 일시, 빠른 매칭으로 만들어진 판인지, 이어진 앞 판, 자리 비움으로 닫혔는지)</td><td>온라인 대국 시 (온라인 A.I. 대국 포함)</td><td>대국 진행, 전적 제공, 복기 제공</td></tr>
-  <tr><td>레이팅 기록 (대국별 실력 점수 변화, 시즌 기록, 시즌 보상)</td><td>15초 대국(사람·온라인 인공지능)이 끝날 때, 시즌이 끝날 때</td><td>랭킹·실력 점수 제공, 시즌 기록·시즌 보상 표시</td></tr>
+  <tr><td>게임 기록 (착수 좌표, 대국 결과, 일시, 빠른 매칭으로 만들어진 판인지, 경쟁전·연습전 여부, 온라인 A.I. 난이도, 이어진 앞 판, 자리 비움으로 닫혔는지, [전적 지우기]로 지운 판인지와 지우기 앞뒤 레이팅)</td><td>온라인 대국 시 (온라인 A.I. 대국 포함)</td><td>대국 진행, 전적 제공, 복기 제공</td></tr>
+  <tr><td>레이팅 기록 (대국별 실력 점수 변화, 이번 시즌 승·무·패 수, 시즌 기록, 시즌 보상)</td><td>15초 대국(사람·온라인 인공지능)이 끝날 때, 시즌이 끝날 때</td><td>랭킹·실력 점수 제공, 시즌 기록·시즌 보상 표시</td></tr>
   <tr><td>로그인 토큰</td><td>로그인 시</td><td>로그인 상태 유지</td></tr>
   <tr><td>이용약관 동의 기록</td><td>약관 동의 시</td><td>동의 확인</td></tr>
   <tr><td>차단 목록</td><td>이용자가 다른 이용자를 차단할 때</td><td>차단한 이용자의 방 숨김·입장 제한</td></tr>
   <tr><td>신고 기록 (신고 사유, 신고 당시 상대 닉네임)</td><td>이용자가 신고할 때</td><td>부적절한 닉네임·비매너 행위 조치</td></tr>
+  <tr><td>친구 목록 (내가 추가한 이용자, 추가한 때)</td><td>친구를 추가할 때</td><td>친구 목록 표시, 대기방 초대, 친구가 연 방에 바로 들어가기</td></tr>
+  <tr><td>대기방 초대 기록 (방, 보낸 사람·받는 사람, 보낸 때)</td><td>대기방에서 친구를 초대할 때</td><td>받는 사람에게 초대 전달</td></tr>
+  <tr><td>친구 링크 코드 (무작위 8자 코드, 링크 종류(자랑·초대), 만든 때, 초대 링크의 만료 시각과 쓰인 수, 링크가 열린 횟수)</td><td>자랑 링크나 초대 링크를 만들 때</td><td>링크를 받은 사람이 만든 사람을 친구로 추가</td></tr>
+  <tr><td>친구 링크 사용 기록 (링크를 만든 사람·쓴 사람, 쓴 때, 쓴 사람이 가입한 지 24시간 안이었는지)</td><td>링크나 코드로 친구를 추가할 때</td><td>같은 링크를 거듭 쓰거나 지나치게 쓰는 것 막기(하루 20명), 링크 기능의 효과 측정(서비스 개선)</td></tr>
+  <tr><td>푸시 알림 토큰 (Firebase가 발급한 알림 토큰, 기기 종류(Android·iOS), 앱 버전, 알림 언어)</td><td>온라인 모드에 로그인한 상태에서 앱이 켜질 때, [친구 알림]을 다시 켤 때</td><td>친구 알림 보내기</td></tr>
 </table></div>
 <ul>
   <li><strong>이메일 주소와 비밀번호는 저장하지 않습니다.</strong> 로그인은 Google 계정(Android·iOS·웹) 또는 Apple 계정(iOS·Android·웹)으로만 이루어집니다. 로그인할 때 앱은 Google 또는 Apple이 발급한 로그인 토큰(ID 토큰)을 본 서비스 서버로 보내며, 이 토큰에는 그 계정의 이메일 주소·이름·프로필 사진 주소가 들어 있을 수 있습니다. 서버는 토큰이 진짜인지 확인한 뒤 그 안의 계정 식별자만 저장하고, 이메일 주소·이름·프로필 사진 주소는 사용하거나 저장하지 않으며 확인이 끝나면 토큰을 버립니다. 계정 식별자에는 이메일 주소나 이름이 포함되어 있지 않습니다.</li>
   <li><strong>Apple 로그인(iOS·Android·웹):</strong> Apple 계정과 Google 계정은 처음에는 서로 다른 계정으로 만들어집니다(아래 "로그인 연결·계정 합치기"). Apple 로그인 시 앱이 받은 1회용 인증 코드를 서버가 Apple 서버에서 로그인 토큰으로 교환해 암호화하여 보관합니다. 이 토큰은 이용자가 계정을 삭제할 때 Apple에 "이 앱과의 로그인 연결 해제"(토큰 폐기)를 요청하는 데에만 사용하며, 다른 용도로 사용하거나 조회하지 않습니다. Apple의 "이메일 가리기"를 사용한 경우에도 서버는 중계 이메일 주소를 저장하지 않습니다. Android에서는 Apple 로그인 화면을 브라우저 창으로 엽니다. Apple이 로그인 결과(1회용 인증 코드와 로그인 토큰)를 본 서비스 서버로 보내면, 서버는 이를 최대 3분 동안만 보관했다가 앱에 넘기고 지웁니다.</li>
-  <li><strong>로그인 연결·계정 합치기:</strong> 한 계정에 Google 로그인과 Apple 로그인을 함께 연결할 수 있습니다. 연결하면 그 로그인의 계정 식별자를 이 계정에 저장합니다. 연결하려는 로그인으로 로그인만 하고 약관에 동의하지 않은 계정이 있으면, 그 계정을 바로 삭제하고 로그인을 이 계정에 연결합니다. 같은 이용자가 두 계정을 갖고 있으면, 이용자의 요청으로 두 계정을 하나로 합칠 수 있습니다. 합치면 다른 계정의 대국 기록·신고·차단 기록, 시즌 보상, 남는 계정에 없는 시즌의 시즌 기록과 로그인 수단을 남는 계정으로 옮기고, 다른 계정(닉네임 포함)은 즉시 삭제합니다. 같은 시즌의 시즌 보상이 두 계정에 모두 있으면 하나만 남깁니다. 합치기는 되돌릴 수 없습니다. 합친 뒤에는 다른 이용자의 대국 기록에서 상대가 남는 계정의 닉네임으로 표시됩니다.</li>
+  <li><strong>로그인 연결·계정 합치기:</strong> 한 계정에 Google 로그인과 Apple 로그인을 함께 연결할 수 있습니다. 연결하면 그 로그인의 계정 식별자를 이 계정에 저장합니다. 연결하려는 로그인으로 로그인만 하고 약관에 동의하지 않은 계정이 있으면, 그 계정을 바로 삭제하고 로그인을 이 계정에 연결합니다. 같은 이용자가 두 계정을 갖고 있으면, 이용자의 요청으로 두 계정을 하나로 합칠 수 있습니다. 합치면 다른 계정의 대국 기록·신고·차단 기록, 친구 목록, 친구 링크 사용 기록, 시즌 보상, 남는 계정에 없는 시즌의 시즌 기록과 로그인 수단을 남는 계정으로 옮기고, 다른 계정(닉네임 포함)은 즉시 삭제합니다. 같은 시즌의 시즌 보상이 두 계정에 모두 있으면 하나만 남깁니다. 자랑 링크는 남는 계정에 없을 때만 옮기며, 초대 링크는 지웁니다. 푸시 알림 토큰은 옮기지 않습니다. 합쳐져 비워진 계정에 남은 토큰은 그 계정이 정리될 때 함께 지워지며, 같은 기기에서 남는 계정으로 앱을 켜면 그 계정으로 다시 등록됩니다. 합치기는 되돌릴 수 없습니다. 합친 뒤에는 다른 이용자의 대국 기록에서 상대가 남는 계정의 닉네임으로 표시됩니다.</li>
   <li><strong>랭킹과 시즌 기록:</strong> 랭킹은 3개월 시즌마다 새로 시작합니다. 시즌이 끝나면 그 시즌의 최종 등급·레이팅·순위를 시즌 기록으로 남기고, 최종 등급과 레이팅 순위에 따라 배지·테두리 같은 표시 보상을 줍니다(유료 상품·아이템 아님). 다른 이용자에게는 다음이 보입니다.
     <ul>
       <li>랭킹(순위표, 이번 시즌·지난 시즌): 닉네임, 레이팅(실력 점수), 등급, 순위, 시즌 승률(흑·백 각각의 승률 포함)과 판 수, 온라인 인공지능 대국 승률</li>
@@ -73,13 +79,44 @@
       <li>시즌 보상: 바로 앞 시즌에 받은 배지·테두리가 프로필·방 목록·랭킹에 보이고, 프로필에는 그 시즌 순위와 순위가 붙은 사람 수가 함께 보입니다. 더 전 시즌의 보상은 프로필의 시즌 기록에 보입니다.</li>
     </ul>
     이용 정지 중에는 랭킹(이번 시즌·지난 시즌)에 보이지 않고, 프로필의 이번 시즌 값·지난 시즌 기록·시즌 보상은 본인에게만 보입니다. 시즌이 끝날 때 시즌 배치 중이거나 이용 정지 중이면 그 시즌의 순위와 보상은 없습니다. 계정을 삭제하면 랭킹·레이팅 기록·시즌 기록·시즌 보상에서 사라집니다(상대방의 레이팅은 바뀌지 않습니다).</li>
-  <li><strong>서버로 보내는 앱 정보:</strong> 온라인 모드에서 앱은 앱 종류와 빌드 번호(android/빌드 번호 또는 ios/빌드 번호)를 서버로 보냅니다. 앱 버전이 서버와 맞는지 확인하고 업데이트를 안내하는 데 쓰며, 기기 모델·기기 식별자·광고 ID는 보내지 않습니다.</li>
+  <li><strong>친구와 접속 상태:</strong>
+    <ul>
+      <li>다른 이용자를 친구로 추가할 수 있습니다.</li>
+      <li>친구 목록은 본인만 볼 수 있습니다. 다만 내가 친구로 추가한 상대는 '나를 추가한 사람' 목록에서 내 닉네임, 레이팅·등급, 추가한 때를 볼 수 있습니다(서로 친구이거나 어느 한쪽이 차단했으면 보이지 않습니다). 상대가 [친구 알림]을 켜 두었으면 알림도 갑니다.</li>
+      <li>서로 친구로 추가한 사이에서는 상대의 지금 접속 상태(접속 중·대국 중·꺼짐)가 보입니다. 그래서 상대를 추가했을 때 접속 상태가 보이면, 상대도 나를 추가했다는 것을 알 수 있습니다.</li>
+      <li>접속 상태는 저장하지 않고 그때그때 계산합니다. 연결이 끊긴 시각만 서버 메모리에 90초 둡니다.</li>
+      <li>마지막 접속 시각은 저장하지도 보여 주지도 않습니다.</li>
+      <li>대기방에서 친구를 초대하면, 받는 사람에게 보낸 사람의 닉네임과 방 규칙이 보입니다.</li>
+      <li>같은 사람에게 1분 안에 다시 초대하지 못하게, 마지막으로 초대한 시각을 서버 메모리에만 두었다가 1분 뒤 버립니다.</li>
+    </ul>
+  </li>
+  <li><strong>친구 링크:</strong>
+    <ul>
+      <li>자랑 링크나 초대 링크(24시간 동안 5명까지)를 만들면, 무작위 8자 코드가 붙은 주소가 생깁니다.</li>
+      <li>링크나 코드를 받은 사람이 앱에서 열면(로그인 필요), 만든 사람의 닉네임과 레이팅·등급(시즌 보상 배지 포함)이 보이고, 만든 사람을 친구로 추가할 수 있습니다.</li>
+      <li>링크를 웹 브라우저로 열면 개발자 사이트(GitHub Pages)의 안내 페이지가 열립니다. 이 페이지는 본 서비스 서버로 아무것도 보내지 않습니다. 페이지 접속 기록은 GitHub이 자기 방침에 따라 처리합니다.</li>
+      <li>링크가 열린 횟수는 코드마다 숫자 하나로만 셉니다. 누가 열었는지는 남기지 않습니다.</li>
+      <li>코드를 차례로 넣어 보는 것을 막으려고, 틀린 코드를 넣은 횟수를 서버 메모리에 1시간만 둡니다.</li>
+      <li>Android: Google Play에서 링크를 거쳐 앱을 설치하면, 앱이 처음 실행될 때 Google Play의 설치 경로 정보(Install Referrer)에서 링크 코드만 읽습니다. 한 번 읽고 나면 다시 읽지 않고, 읽은 코드는 직접 입력한 코드와 같은 방식으로 씁니다. 그 밖의 설치 경로 정보(클릭·설치 시각 등)는 서버로도, 광고 사업자에게도 보내지 않습니다.</li>
+      <li>Android: 링크로 연 코드와 설치 경로에서 읽은 코드는, 로그인하는 동안에도 이어지도록 기기 안에 둡니다. 로그인 뒤 친구 추가 확인 창을 열 때 지웁니다.</li>
+      <li>iOS: 링크로 연 코드는 앱이 켜져 있는 동안 메모리에만 둡니다.</li>
+    </ul>
+  </li>
+  <li><strong>친구 알림:</strong>
+    <ul>
+      <li>친구가 나를 방에 초대하거나, 누가 나를 친구로 추가하거나, 내 링크로 친구가 되면 알림을 보냅니다. 알림 글에는 보낸 사람의 닉네임이 들어갑니다.</li>
+      <li>알림을 보내려고 Firebase가 발급한 푸시 알림 토큰을 서버에 저장합니다.</li>
+      <li>알림 권한은 처음 친구를 추가하거나 초대 링크를 만들 때 한 번 묻고, 친구 화면의 [친구 알림]을 켤 때에도 묻습니다. [친구 알림]을 끄면 서버의 토큰을 지웁니다.</li>
+      <li>보낸 알림의 내용은 서버에 기록하지 않습니다. 같은 사람에게 알림이 너무 자주 가지 않도록 두 사람의 내부 번호와 마지막으로 보낸 시각을 서버 메모리에만 잠시 둡니다.</li>
+    </ul>
+  </li>
+  <li><strong>서버로 보내는 앱 정보:</strong> 온라인 모드에서 앱은 앱 종류와 빌드 번호(android/빌드 번호 또는 ios/빌드 번호)를 서버로 보냅니다. 앱 버전이 서버와 맞는지 확인하고 업데이트를 안내하는 데 쓰며, 기기 모델·광고 ID는 보내지 않습니다(친구 알림용 푸시 알림 토큰은 위 "친구 알림" 참고).</li>
   <li><strong>닉네임 언어:</strong> 닉네임을 정하거나 바꾸거나 추천받을 때 앱은 앱 언어(한국어·영어·일본어·중국어(번체)·베트남어 중 하나)를 함께 보냅니다. 서버는 이 값을 그 언어의 닉네임 글자 규칙과 추천 닉네임을 고르는 데에만 쓰고 저장하지 않습니다.</li>
   <li><strong>빠른 매칭:</strong> [빠른 매칭]을 누르면 앱은 고른 규칙과 돌 색을 서버로 보냅니다. 서버는 상대를 찾는 동안 계정 번호, 규칙, 돌 색, 레이팅, 대기를 시작한 시각을 서버 메모리에만 두고, 짝이 정해지거나, 이용자가 취소하거나, 앱 연결이 끊기거나, 최대 10분이 지나면 지웁니다. 같은 상대와 곧바로 다시 짝이 되거나 대국 무효가 되풀이되는 것을 막기 위해 직전 상대, 최근 무효가 된 판, 무효를 낸 시각, 빠른 매칭을 쉬는 끝 시각도 서버 메모리에만 둡니다. 이 값들은 디스크에 저장하지 않으며 서버를 다시 시작하면 사라집니다.</li>
   <li><strong>대국 무효:</strong> 판을 열지 않은 쪽의 첫 수 시간 초과나 시작 직후 나가기로 무효가 된 판도 게임 기록으로 남지만, 전적·레이팅·통계에는 들어가지 않습니다.</li>
   <li>닉네임은 이용자가 직접 입력하며, Google·Apple 계정의 이름을 가져오지 않습니다.</li>
   <li>빠른 채팅(대기실, 대국 중, 대국이 끝난 직후 잠시)은 정해진 문구 중 하나를 고르는 방식이며, 선택한 문구는 서버를 거쳐 상대에게 전달만 되고 서버에 저장·기록되지 않습니다.</li>
-  <li><strong>본 서비스 서버는</strong> 이름, 전화번호, 생년월일, 주소, 연락처, 위치정보, 기기 식별자(광고 ID 포함)를 수집하지 않습니다(로그인 토큰에 들어 있을 수 있는 이름·이메일 주소는 위 설명처럼 저장하지 않고 버립니다). 앱에 표시되는 광고와 관련해 광고 사업자가 수집하는 항목은 <strong>"광고 (Google AdMob)"</strong> 항목을 참고해 주세요.</li>
+  <li><strong>본 서비스 서버는</strong> 이름, 전화번호, 생년월일, 주소, 연락처, 위치정보, 광고 ID를 수집하지 않습니다(로그인 토큰에 들어 있을 수 있는 이름·이메일 주소는 위 설명처럼 저장하지 않고 버립니다). 기기 쪽 값으로는 친구 알림을 보내기 위한 푸시 알림 토큰만 저장합니다. 앱에 표시되는 광고와 관련해 광고 사업자가 수집하는 항목은 <strong>"광고 (Google AdMob)"</strong> 항목을 참고해 주세요.</li>
 </ul>
 
 <h2>3. 보관 및 파기</h2>
@@ -92,11 +129,17 @@
   <tr><td>합쳐져 삭제된 계정의 로그인 토큰 해시</td><td>그 기기에 합쳐졌음을 알리기 위해 원래 만료일까지 보관하고, 만료 다음 날 자동 삭제(최대 약 15일)</td></tr>
   <tr><td>계정 합치기 기록 (두 계정의 내부 번호와 시각)</td><td>남는 계정이 삭제될 때까지</td></tr>
   <tr><td>차단 목록</td><td>차단을 해제하거나 계정을 삭제할 때까지</td></tr>
+  <tr><td>친구 목록</td><td>친구에서 빼거나, 그 사람을 차단하거나, 나나 상대가 계정을 삭제할 때까지</td></tr>
+  <tr><td>대기방 초대 기록</td><td>받는 사람이 거절하거나 들어오거나, 방이 시작되거나 닫힐 때까지. 대기방은 30분 비어 있으면 닫힙니다. 남은 기록은 1시간마다 지웁니다.</td></tr>
+  <tr><td>자랑 링크 코드</td><td>계정을 삭제할 때까지</td></tr>
+  <tr><td>초대 링크 코드</td><td>만든 뒤 24시간에 만료되며, 만료 30일 뒤 지웁니다. 새 링크를 만들어 먼저 무효가 된 링크도 같습니다.</td></tr>
+  <tr><td>친구 링크 사용 기록</td><td>90일 뒤 자동 삭제(그 전에 링크를 만든 사람이나 쓴 사람이 계정을 삭제하면 그때 삭제). 친구에서 빼도 90일까지는 남습니다.</td></tr>
+  <tr><td>푸시 알림 토큰</td><td>로그아웃, [친구 알림] 끄기, 계정 삭제 때 바로 삭제. 앱을 켤 때마다 다시 등록하며, 60일 동안 다시 등록되지 않으면 자동 삭제. Firebase가 쓸 수 없는 토큰이라고 알려 오면 삭제. 같은 기기에서 다른 계정으로 로그인하면 그 계정으로 옮김. 계정당 최대 10개(넘으면 오래된 것부터 삭제)</td></tr>
   <tr><td>신고 기록</td><td>처리 전에는 처리될 때까지, 처리(조치 또는 기각) 후 1년 (계정을 삭제해도 신고 기록은 계정과 연결되지 않은 상태로 이 기간까지 보관)</td></tr>
   <tr><td>게임 기록 (다른 이용자와의 대국)</td><td>상대방의 전적·복기 기능 유지를 위해 기간 제한 없이 보관</td></tr>
-  <tr><td>온라인 A.I. 대국 기록</td><td>계정 삭제 때까지</td></tr>
+  <tr><td>온라인 A.I. 대국 기록</td><td>계정 삭제 때까지. [전적 지우기]로 지운 판은 결과를 지우고 전적·레이팅에서 뺍니다.</td></tr>
   <tr><td>레이팅 기록·시즌 기록·시즌 보상</td><td>이용자가 계정을 삭제할 때까지</td></tr>
-  <tr><td>서버 로그(계정 삭제, 매칭, 대국 처리 기록 등. 내부 사용자 번호, 판 번호, 레이팅만 포함)</td><td>7일</td></tr>
+  <tr><td>서버 로그(계정 삭제, 매칭, 대국 처리, 전적 지우기 기록 등. 내부 사용자 번호, 판 번호, 레이팅, 대국 결과만 포함)</td><td>7일</td></tr>
   <tr><td>데이터베이스 백업</td><td>최대 14일</td></tr>
 </table></div>
 
@@ -114,6 +157,7 @@
   <li>진행 중인 대국이 있으면 기권 처리됩니다.</li>
   <li>다른 이용자와 둔 대국 중 이미 종료된 대국의 기록(착수 기록, 결과)은 <strong>상대방 이용자의 전적과 복기 기능을 유지하기 위해 보존</strong>되며, 삭제된 계정과의 연결은 끊어져 "탈퇴한 사용자"로 표시됩니다.</li>
   <li>온라인 A.I. 대국 기록은 <strong>즉시 삭제</strong>됩니다.</li>
+  <li>친구 목록(내가 추가한 사람과 나를 추가한 사람 모두), 받은 초대와 보낸 초대, 내가 만든 친구 링크와 링크 사용 기록, 푸시 알림 토큰도 함께 지워집니다. 상대의 친구 목록에서도 빠지고, 내가 만든 링크는 더 이상 열리지 않습니다.</li>
   <li>랭킹·레이팅 기록·시즌 기록·시즌 보상도 함께 지워집니다(상대방의 레이팅은 바뀌지 않습니다).</li>
   <li>계정 삭제 웹 페이지에서 Google 또는 Apple 로그인만 하고 삭제를 완료하지 않으면, 닉네임이 없는 계정이 만들어진 채 <strong>최대 24시간</strong> 남았다가 자동으로 삭제됩니다.</li>
   <li>삭제는 되돌릴 수 없습니다. 삭제 후 같은 Google 또는 Apple 계정으로 다시 로그인하면 새 계정이 생성되며 이전 전적은 이어지지 않습니다.</li>
@@ -133,7 +177,7 @@
   <tr><td>이전받는 자 (연락처)</td><td>Fly.io, Inc. (support@fly.io, 제목 "Privacy Concerns")</td></tr>
   <tr><td>이전 국가</td><td>미국 (버지니아주)</td></tr>
   <tr><td>이전 일시·방법</td><td>온라인 모드 이용 시 네트워크를 통해 수시 전송</td></tr>
-  <tr><td>이전 항목</td><td>Google·Apple 계정 식별자, 닉네임, 게임 기록, 레이팅 기록(시즌 기록·시즌 보상 포함), 로그인 토큰(해시), Apple 로그인 토큰(암호화)</td></tr>
+  <tr><td>이전 항목</td><td>Google·Apple 계정 식별자, 닉네임, 게임 기록, 레이팅 기록(시즌 기록·시즌 보상 포함), 친구 목록, 대기방 초대 기록, 친구 링크 코드·사용 기록, 푸시 알림 토큰, 로그인 토큰(해시), Apple 로그인 토큰(암호화)</td></tr>
   <tr><td>이용 목적</td><td>서버·데이터베이스 호스팅</td></tr>
   <tr><td>보유 기간</td><td>위 "보관 및 파기"의 기간과 같음</td></tr>
   <tr><td>거부 방법</td><td>온라인 모드를 이용하지 않으면 전송되지 않습니다. 오프라인 모드는 계속 이용할 수 있습니다</td></tr>
@@ -148,12 +192,22 @@
   <tr><td>보유 기간</td><td>Apple의 개인정보처리방침에 따름</td></tr>
   <tr><td>거부 방법</td><td>Apple 로그인 대신 Google 로그인을 쓰거나 온라인 모드를 이용하지 않으면 전송되지 않습니다</td></tr>
 </table></div>
+<div class="table-wrap"><table>
+  <tr><th>항목</th><th>내용 (친구 알림)</th></tr>
+  <tr><td>이전받는 자 (연락처)</td><td>Google LLC — Firebase 클라우드 메시징 (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>)</td></tr>
+  <tr><td>이전 국가</td><td>미국</td></tr>
+  <tr><td>이전 일시·방법</td><td>앱이 켜질 때 알림 토큰을 받거나 갱신하면서(오프라인 모드 포함), 서버가 친구 알림을 보낼 때 네트워크를 통해 전송</td></tr>
+  <tr><td>이전 항목</td><td>푸시 알림 토큰과 토큰 발급에 필요한 앱 정보(Firebase 설치 ID 등), 알림 제목·본문(보낸 사람 닉네임 포함), 보낸 사람의 내부 번호, 알림 종류와 누르면 열 곳(방 번호 등)</td></tr>
+  <tr><td>이용 목적</td><td>친구 알림 전달(iOS는 Firebase를 거쳐 Apple 푸시 알림 서비스로 전달)</td></tr>
+  <tr><td>보유 기간</td><td>Google의 개인정보처리방침에 따름(알림은 5분 안에 전달되지 않으면 버림)</td></tr>
+  <tr><td>거부 방법</td><td>친구 화면의 [친구 알림]을 끄거나 기기 설정에서 알림을 끄면 알림이 전송되지 않습니다. 알림 토큰은 앱이 켜질 때 받으므로, 토큰 발급까지 원하지 않으면 앱을 삭제해야 합니다</td></tr>
+</table></div>
 <p>Android 앱은 로그인 화면에 보일 Apple 로그인 단추 그림을 Apple 서버(appleid.cdn-apple.com)에서 처음 한 번 받아 기기에 저장해 두고, 30일마다 다시 받습니다. 이때 Apple 로그인을 누르지 않아도 기기의 IP 주소와 화면 언어, 단추 크기·색이 Apple에 전달됩니다. 쿠키나 계정 정보는 보내지 않습니다.</p>
 <p>앱은 이따금 앱 평가를 부탁하는 창을 띄우며, 이 창은 Google Play(Android)와 App Store(iOS)가 보여 줍니다. 평가와 후기는 Google·Apple의 정책에 따라 처리되며, 앱과 본 서비스 서버는 그 창에서 이용자가 평가했는지, 몇 점을 주었는지 알 수 없습니다.</p>
 <p>광고는 Google AdMob이 제공하며, 광고 관련 정보 처리는 "광고 (Google AdMob)" 항목에 따릅니다.</p>
 
 <h2>6. 광고 (Google AdMob)</h2>
-<p>앱은 무료 제공을 위해 Google AdMob 광고를 표시합니다. 화면에 보이는 배너 광고와, 인공지능 대전에서 이용자가 직접 골라 보는 보상형 광고(광고를 보고 한 수 무르기)가 있습니다. 광고 표시 과정에서 Google이 다음 정보를 수집·처리할 수 있습니다.</p>
+<p>앱은 무료 제공을 위해 Google AdMob 광고를 표시합니다. 화면에 보이는 배너 광고와, 인공지능 대전에서 이용자가 직접 골라 보는 보상형 광고(광고를 보고 한 수 무르기, 광고를 보고 A.I. 대국 전적 지우기)가 있습니다. 광고 표시 과정에서 Google이 다음 정보를 수집·처리할 수 있습니다.</p>
 <ul>
   <li>광고 ID 등 기기 식별자</li>
   <li>IP 주소(대략적인 위치 추정에 사용될 수 있음)</li>
@@ -189,6 +243,10 @@
   <li>대국 무효 안내를 이미 보여 준 판 번호(같은 안내를 다시 띄우지 않기 위함)</li>
   <li>앱 평가를 부탁할 때를 고르기 위한 끝낸 판 수, 앱을 쓴 날 수, 마지막으로 쓴 날, 마지막으로 평가를 부탁한 날</li>
   <li>첫 판 착수 도움말을 위한, 지금까지 둔 수의 횟수</li>
+  <li>소리 켬·끔 설정</li>
+  <li>들어가 있던 대기방 번호: 앱이 꺼진 사이 그 방의 판이 시작됐다가 무효가 됐는지 알려 주려고 둡니다.</li>
+  <li>(Android) 링크로 받았지만 아직 확인 창을 열지 않은 친구 링크 코드와, 설치 경로를 이미 읽었다는 표시</li>
+  <li>[친구 알림] 켬·끔 설정과, 알림 권한을 이미 물었는지 표시</li>
   <li>블루투스 대전에서 쓰는 앱 안 대전 이름(Android 앱 4.3 이상·iOS 앱). Android 앱은 백업·기기 이전 대상이 아니고, iOS 앱은 기기 백업(iCloud 등)과 기기 이전에 포함될 수 있습니다.</li>
 </ul>
 <p>앱을 삭제하거나 앱 데이터를 지우면 함께 삭제됩니다. Android 백업이 켜져 있으면 저장한 대국과 도움말 설정이 이용자의 Google 계정 백업에 포함될 수 있으며, 이는 Google의 백업 정책을 따릅니다. <strong>로그인 토큰은 백업·기기 이전 대상에서 제외</strong>되어 다른 기기로 옮겨지지 않습니다.</p>
@@ -213,7 +271,7 @@
 <ul>
   <li><strong>기기 안 저장:</strong> 저장한 대국, 도움말 표시 여부, 블루투스 대전 이름 등 앱 설정은 기기 안(UserDefaults)에 저장되며, iCloud·컴퓨터 백업과 기기 이전에 포함될 수 있습니다. <strong>온라인 모드 로그인 토큰은 키체인에 "이 기기에서만"(ThisDeviceOnly)으로 저장되어 백업·기기 이전에 포함되지 않습니다.</strong></li>
   <li><strong>블루투스 대전 이름:</strong> 처음 이름은 기기 이름의 앞 14자이며, 보통 "iPhone"입니다.</li>
-  <li><strong>권한:</strong> iOS 앱이 요청하는 권한은 블루투스(블루투스 대전 화면에 처음 들어갈 때)와 추적(App Tracking Transparency)뿐입니다.</li>
+  <li><strong>권한:</strong> iOS 앱이 요청하는 권한은 블루투스(블루투스 대전 화면에 처음 들어갈 때), 추적(App Tracking Transparency), 알림(처음 친구를 추가하거나 초대 링크를 만들 때, [친구 알림]을 켤 때)입니다.</li>
   <li><strong>서버로 보내는 앱 정보:</strong> "온라인 모드에서 수집하는 개인정보" 항목과 같습니다(ios/빌드 번호).</li>
   <li><strong>광고 추적 동의:</strong> 처음 실행할 때 iOS의 추적 허가 창(App Tracking Transparency)을 먼저 띄우고, 동의가 필요한 지역(EEA, 영국, 스위스 등)에서는 그 뒤에 Google UMP로 동의를 묻습니다. 추적을 허용하면 광고 식별자(IDFA)로 맞춤 광고를, 허용하지 않으면 광고 식별자(IDFA)를 쓰지 않고 광고를 표시하며, 어느 쪽이든 앱의 모든 기능을 그대로 쓸 수 있습니다. 선택은 설정 &gt; 개인정보 보호 및 보안 &gt; 추적에서 언제든 바꿀 수 있습니다.</li>
 </ul>
@@ -223,7 +281,7 @@
 
 <h2>12. 이용자의 권리</h2>
 <ul>
-  <li>온라인 모드: 앱 안에서 자신의 정보(닉네임, 전적, 레이팅·순위, 시즌 기록·시즌 보상, 연결된 로그인 수단)를 열람할 수 있고, 닉네임을 변경할 수 있으며, "계정 및 데이터 삭제" 항목의 경로로 계정과 데이터의 삭제를 요청할 수 있습니다.</li>
+  <li>온라인 모드: 앱 안에서 자신의 정보(닉네임, 전적과 판마다의 레이팅 변화, 레이팅·순위, 시즌 기록·시즌 보상, 친구 목록과 나를 추가한 사람, 연결된 로그인 수단)를 열람할 수 있고, 닉네임을 변경할 수 있으며, "계정 및 데이터 삭제" 항목의 경로로 계정과 데이터의 삭제를 요청할 수 있습니다.</li>
   <li>기기에 저장된 정보는 앱 삭제 또는 앱 데이터 삭제로 지울 수 있습니다.</li>
   <li>광고와 관련된 데이터는 "광고 (Google AdMob)" 항목의 방법과 Google의 안내에 따라 관리할 수 있습니다.</li>
   <li>그 밖의 열람·정정·삭제 요청은 아래 문의처로 보내 주세요.</li>
@@ -231,7 +289,7 @@
 
 <h2>13. 방침 변경</h2>
 <p>이 방침이 바뀌면 이 페이지에 새 시행일과 함께 게시합니다.</p>
-<p>이전 시행일: 2026년 9월 29일, 2026년 10월 22일, 2026년 10월 28일, 2026년 11월 3일, 2026년 11월 9일</p>
+<p>이전 시행일: 2026년 9월 29일, 2026년 10월 22일, 2026년 10월 28일, 2026년 11월 3일, 2026년 11월 9일, 2026년 11월 21일</p>
 
 <h2>14. 문의</h2>
 <p>khgkjg12 · khgkjg12dev@gmail.com</p>
@@ -241,7 +299,7 @@
 
 <section id="en" lang="en">
 <h1>Gomoku Board Privacy Policy</h1>
-<p>Effective date: November 21, 2026</p>
+<p>Effective date: December 23, 2026</p>
 <p>khgkjg12 ("the developer") respects the privacy of users of the Android and iOS apps "Gomoku Board" ("the app"). This policy explains what information the app handles and how.</p>
 
 <h2>1. Online and offline modes</h2>
@@ -250,6 +308,7 @@
   <li>If you use only the offline modes, nothing is sent to or stored on the developer's server.</li>
   <li>The data listed under "Information collected in online mode" is stored on the server only when you use online mode.</li>
   <li>Ads (see "Advertising (Google AdMob)") are shown in both cases, and the related data is processed by Google.</li>
+  <li>So that you can receive friend alerts, the app gets a notification token from Google Firebase when it starts (in both cases; see "Sharing and processors"). The token is stored on the developer's server only when you are signed in to online mode.</li>
 </ul>
 
 <h2>2. Information collected in online mode</h2>
@@ -260,17 +319,22 @@
   <tr><td>Apple account identifier (iOS, Android, web)</td><td>When you sign in with Apple</td><td>Identifying your account and keeping you signed in</td></tr>
   <tr><td>Apple sign-in token (iOS, Android, web, stored encrypted)</td><td>When you sign in with Apple</td><td>Used only to ask Apple to revoke the sign-in (unlink this app) when you delete your account</td></tr>
   <tr><td>Nickname</td><td>Entered by you</td><td>Shown in the room list, match screen and profile</td></tr>
-  <tr><td>Game records (moves, result, timestamps, whether the match was made by Quick match, the previous match it continued from, and whether the room was closed because a player was away)</td><td>When you play an online match (including online A.I. matches)</td><td>Running the match, providing records and replays</td></tr>
-  <tr><td>Rating records (skill rating changes per match, season results, season rewards)</td><td>When a 15-second match (with a person or the online A.I.) ends, and when a season ends</td><td>Providing rankings and skill ratings; showing season records and season rewards</td></tr>
+  <tr><td>Game records (moves, result, timestamps, whether the match was made by Quick match, whether it was a Competitive or Practice game, the online A.I. difficulty, the previous match it continued from, whether the room was closed because a player was away, and whether the match was erased with [Erase record] along with your rating before and after the erase)</td><td>When you play an online match (including online A.I. matches)</td><td>Running the match, providing records and replays</td></tr>
+  <tr><td>Rating records (skill rating changes per match, this season's wins, losses and draws, season results, season rewards)</td><td>When a 15-second match (with a person or the online A.I.) ends, and when a season ends</td><td>Providing rankings and skill ratings; showing season records and season rewards</td></tr>
   <tr><td>Sign-in tokens</td><td>When you sign in</td><td>Keeping you signed in</td></tr>
   <tr><td>Terms of service consent</td><td>When you accept the terms</td><td>Confirming consent</td></tr>
   <tr><td>Block list</td><td>When you block another player</td><td>Hiding that player's rooms and restricting joins</td></tr>
   <tr><td>Reports (reason, the reported player's nickname at the time)</td><td>When you report a player</td><td>Acting on inappropriate nicknames or behavior</td></tr>
+  <tr><td>Friends list (players you added and when you added them)</td><td>When you add a friend</td><td>Showing your friends list, inviting friends to a waiting room, joining a room a friend opened</td></tr>
+  <tr><td>Room invitations (room, sender and recipient, time sent)</td><td>When you invite a friend from a waiting room</td><td>Delivering the invitation to the recipient</td></tr>
+  <tr><td>Friend link codes (a random 8-character code, link type (brag or invite), when it was made, an invite link's expiry time and number of uses, how many times the link was opened)</td><td>When you create a brag link or an invite link</td><td>Letting the person who receives the link add its creator as a friend</td></tr>
+  <tr><td>Friend link use records (who made the link and who used it, when it was used, whether the user had signed up within the previous 24 hours)</td><td>When you add a friend with a link or code</td><td>Preventing repeated or excessive use of the same link (up to 20 friends a day), and measuring how well the link feature works (service improvement)</td></tr>
+  <tr><td>Push notification token (the notification token issued by Firebase, device type (Android or iOS), app version, alert language)</td><td>When the app starts while you are signed in to online mode, and when you turn [Friend alerts] back on</td><td>Sending friend alerts</td></tr>
 </table></div>
 <ul>
   <li><strong>We do not store your email address or any password.</strong> Sign-in happens only through your Google account (Android, iOS, web) or your Apple account (iOS, Android, web). When you sign in, the app sends the sign-in token (ID token) issued by Google or Apple to our server; this token may contain that account's email address, name and profile picture URL. Our server checks that the token is genuine and stores only the account identifier in it; it does not use or store your email address, name or profile picture URL, and discards the token once the check is done. The account identifier contains neither your email address nor your name.</li>
   <li><strong>Sign in with Apple (iOS, Android, web):</strong> an Apple account and a Google account start out as separate accounts (see "Linking sign-ins and merging accounts" below). When you sign in with Apple, our server exchanges the one-time authorization code received by the app for a sign-in token at Apple's server and stores that token encrypted. The token is used only to ask Apple to revoke the sign-in (unlink this app) when you delete your account; it is not used or read for any other purpose. If you use Apple's "Hide My Email", our server does not store the relay email address either. On Android, the Apple sign-in screen opens in a browser window. When Apple sends the sign-in result (a one-time authorization code and sign-in token) to our server, the server keeps it for at most 3 minutes, hands it to the app, and deletes it.</li>
-  <li><strong>Linking sign-ins and merging accounts:</strong> you can link both a Google sign-in and an Apple sign-in to one account. When you link one, we store that sign-in's account identifier on this account. If there is an account that was only signed in to with that sign-in and has not accepted the terms, we delete that account immediately and link the sign-in to this account. If you have two accounts, you can ask to merge them into one. Merging moves the other account's game records, reports, block list, season rewards, season records for seasons the kept account has no record of, and sign-ins to the account you keep, and immediately deletes the other account (including its nickname). If both accounts have a season reward for the same season, only one is kept. Merging cannot be undone. After a merge, other players' game records show the kept account's nickname.</li>
+  <li><strong>Linking sign-ins and merging accounts:</strong> you can link both a Google sign-in and an Apple sign-in to one account. When you link one, we store that sign-in's account identifier on this account. If there is an account that was only signed in to with that sign-in and has not accepted the terms, we delete that account immediately and link the sign-in to this account. If you have two accounts, you can ask to merge them into one. Merging moves the other account's game records, reports, block list, friends list, friend link use records, season rewards, season records for seasons the kept account has no record of, and sign-ins to the account you keep, and immediately deletes the other account (including its nickname). If both accounts have a season reward for the same season, only one is kept. A brag link is moved only if the kept account does not have one, and invite links are deleted. Push notification tokens are not moved: a token left on the merged-away account is deleted when that account is cleaned up, and it is registered to the kept account again when the app starts on the same device. Merging cannot be undone. After a merge, other players' game records show the kept account's nickname.</li>
   <li><strong>Rankings and season records:</strong> rankings start over every 3-month season. When a season ends, we keep your final tier, rating and rank for that season as a season record, and give display rewards such as badges and borders based on the final tier and rating rank (not paid products or items). Other players can see:
     <ul>
       <li>Rankings (current and past seasons): your nickname, rating (skill rating), tier, rank, season win rate (including your win rates as Black and as White) and number of games, and your online A.I. win rate</li>
@@ -279,13 +343,44 @@
       <li>Season rewards: the badge and border you received for the previous season are shown on your profile, in the room list and in the rankings, and your profile also shows your rank in that season and how many players were ranked. Rewards from earlier seasons are shown in the season records on your profile.</li>
     </ul>
     While your account is suspended, you are not shown in the rankings (current or past seasons), and this season's values, past season records and season rewards on your profile are visible only to you. If you are still in placement or suspended when a season ends, you get no rank or reward for that season. If you delete your account, you are removed from the rankings, rating records, season records and season rewards (your opponents' ratings do not change).</li>
-  <li><strong>App information sent to the server:</strong> in online mode, the app sends the app type and build number (android/build number or ios/build number) to our server. It is used to check that the app version works with the server and to show update notices; the device model, device identifiers and advertising ID are not sent.</li>
+  <li><strong>Friends and status:</strong>
+    <ul>
+      <li>You can add other players as friends.</li>
+      <li>Only you can see your friends list. However, a player you add can see your nickname, rating and tier, and when you added them in their "Who added me" list (it is not shown if you have added each other or either of you has blocked the other). If that player has [Friend alerts] turned on, they also get an alert.</li>
+      <li>When two players have added each other, each can see the other's current status (Online, In a game, Offline). So if you add someone and their status appears, you can tell that they have added you too.</li>
+      <li>Status is not stored; it is worked out each time it is needed. Only the time a connection dropped is kept in server memory, for 90 seconds.</li>
+      <li>We neither store nor show when you were last online.</li>
+      <li>When you invite a friend from a waiting room, the recipient sees your nickname and the room's rule.</li>
+      <li>To stop you from inviting the same person again within one minute, the time of your last invitation is kept in server memory only and discarded after one minute.</li>
+    </ul>
+  </li>
+  <li><strong>Friend links:</strong>
+    <ul>
+      <li>When you create a brag link or an invite link (up to 5 people within 24 hours), you get an address with a random 8-character code.</li>
+      <li>When someone opens the link or enters the code in the app (sign-in required), they see the creator's nickname, rating and tier (including any season reward badge) and can add the creator as a friend.</li>
+      <li>If the link is opened in a web browser, a guide page on the developer's site (GitHub Pages) opens. This page sends nothing to our server. GitHub handles the page's access records under its own policy.</li>
+      <li>How many times a link was opened is counted as a single number per code. We do not record who opened it.</li>
+      <li>To stop people from trying codes one after another, the number of wrong codes you enter is kept in server memory only, for one hour.</li>
+      <li>Android: if you install the app from Google Play through a link, the app reads only the link code from Google Play's install referrer information when it first starts. It reads it only once, and the code is used the same way as a code you enter yourself. No other install referrer information (such as click or install time) is sent to our server or to advertising providers.</li>
+      <li>Android: a code opened from a link, or read from the install referrer, is kept on the device so that it survives signing in, and is deleted when the add-friend prompt opens after you sign in.</li>
+      <li>iOS: a code opened from a link is kept only in app memory while the app is running.</li>
+    </ul>
+  </li>
+  <li><strong>Friend alerts:</strong>
+    <ul>
+      <li>We send an alert when a friend invites you to a room, when someone adds you as a friend, or when someone becomes your friend through your link. The alert text includes the sender's nickname.</li>
+      <li>To send alerts, we store the push notification token issued by Firebase on our server.</li>
+      <li>The app asks for notification permission once, the first time you add a friend or create an invite link, and also when you turn on [Friend alerts] on the Friends screen. Turning [Friend alerts] off deletes your token from our server.</li>
+      <li>We do not log the content of alerts we send. To avoid sending alerts too often between the same two people, their internal numbers and the time of the last alert are kept briefly in server memory only.</li>
+    </ul>
+  </li>
+  <li><strong>App information sent to the server:</strong> in online mode, the app sends the app type and build number (android/build number or ios/build number) to our server. It is used to check that the app version works with the server and to show update notices; the device model and advertising ID are not sent (for the push notification token used for friend alerts, see "Friend alerts" above).</li>
   <li><strong>Nickname language:</strong> when you set or change your nickname or ask for a suggested one, the app also sends the app language (one of Korean, English, Japanese, Chinese (Traditional) or Vietnamese). The server uses it only to apply that language's nickname character rules and to pick suggested nicknames, and does not store it.</li>
   <li><strong>Quick match:</strong> when you tap [Quick match], the app sends the rule and stone color you chose to the server. While looking for an opponent, the server keeps your account number, rule, stone color, rating and the time you started waiting in server memory only, and removes them when a match is found, you cancel, the app disconnects, or 10 minutes pass. To avoid matching you again right away with the same opponent and to stop repeated voided matches, the server also keeps your last opponent, recently voided matches, the times you caused a void, and when your Quick match break ends, in server memory only. These are never written to disk and are cleared when the server restarts.</li>
   <li><strong>Voided matches:</strong> a match voided because the player who never opened it ran out of time on the first move, or because a player left right after it started, is kept as a game record but does not count toward match history, ratings or statistics.</li>
   <li>You choose your nickname yourself; we do not import the name on your Google or Apple account.</li>
   <li>Quick chat (in the waiting room, during a match, and for a short time after a match ends) lets you pick one of a set of predefined phrases. The chosen phrase is passed through our server to your opponent and is not stored or logged on our server.</li>
-  <li><strong>Our server does not collect</strong> your name, phone number, date of birth, address, contacts, location, or device identifiers (including the advertising ID) (any name or email address in the sign-in token is discarded without being stored, as described above). For data collected by the advertising provider for ads shown in the app, see <strong>"Advertising (Google AdMob)"</strong>.</li>
+  <li><strong>Our server does not collect</strong> your name, phone number, date of birth, address, contacts, location, or advertising ID (any name or email address in the sign-in token is discarded without being stored, as described above). The only device-side value we store is the push notification token used to send friend alerts. For data collected by the advertising provider for ads shown in the app, see <strong>"Advertising (Google AdMob)"</strong>.</li>
 </ul>
 
 <h2>3. Retention and deletion</h2>
@@ -298,11 +393,17 @@
   <tr><td>Sign-in token hashes of an account deleted by a merge</td><td>Kept until they would have expired, to tell that device the account was merged, and deleted automatically the day after expiry (up to about 15 days)</td></tr>
   <tr><td>Account merge records (internal numbers of the two accounts and the time)</td><td>Until the kept account is deleted</td></tr>
   <tr><td>Block list</td><td>Until you unblock or delete your account</td></tr>
+  <tr><td>Friends list</td><td>Until you remove the friend or block that player, or until you or the other player deletes your account</td></tr>
+  <tr><td>Room invitations</td><td>Until the recipient declines or joins, or the room starts or closes. A waiting room closes after 30 minutes with no one in it. Any remaining invitations are deleted every hour.</td></tr>
+  <tr><td>Brag link codes</td><td>Until you delete your account</td></tr>
+  <tr><td>Invite link codes</td><td>Expires 24 hours after it is made and is deleted 30 days after it expires, even if it was disabled earlier because a new link was created.</td></tr>
+  <tr><td>Friend link use records</td><td>Deleted automatically after 90 days (or earlier, when the person who made the link or the person who used it deletes their account). Kept for those 90 days even if you remove the friend.</td></tr>
+  <tr><td>Push notification tokens</td><td>Deleted right away when you log out, turn [Friend alerts] off or delete your account. Registered again each time the app starts, and deleted automatically if not registered again for 60 days. Deleted when Firebase reports the token can no longer be used. Moved to the new account if another account signs in on the same device. Up to 10 per account (the oldest is deleted first).</td></tr>
   <tr><td>Reports</td><td>Until handled, then 1 year after the report is handled (actioned or dismissed); kept unlinked from the account if the account is deleted</td></tr>
   <tr><td>Game records (matches with other players)</td><td>Kept without a time limit so that your opponents keep their records and replays</td></tr>
-  <tr><td>Online A.I. match records</td><td>Until you delete your account</td></tr>
+  <tr><td>Online A.I. match records</td><td>Until you delete your account. A match erased with [Erase record] has its result removed and no longer counts toward your record or rating.</td></tr>
   <tr><td>Rating records, season records and season rewards</td><td>Until you delete your account</td></tr>
-  <tr><td>Server logs (e.g. account deletion, matchmaking and match-handling records, containing only internal user numbers, match numbers and ratings)</td><td>7 days</td></tr>
+  <tr><td>Server logs (e.g. account deletion, matchmaking, match-handling and [Erase record] records, containing only internal user numbers, match numbers, ratings and match results)</td><td>7 days</td></tr>
   <tr><td>Database backups</td><td>Up to 14 days</td></tr>
 </table></div>
 
@@ -320,6 +421,7 @@
   <li>Any match in progress is resigned on your behalf.</li>
   <li>Records of finished matches with other players (moves, result) are <strong>kept so that your opponents keep their records and replays</strong>. They are unlinked from your deleted account and shown as "deleted user".</li>
   <li>Online A.I. match records are <strong>deleted immediately</strong>.</li>
+  <li>Your friends list (both the players you added and the players who added you), invitations you received and sent, the friend links you made, the friend link use records and your push notification tokens are deleted too. You are removed from other players' friends lists, and links you made no longer open.</li>
   <li>Your rankings, rating records, season records and season rewards are deleted too (your opponents' ratings do not change).</li>
   <li>If you only sign in on the account deletion web page without completing the deletion, an account with no nickname is created and is deleted automatically within <strong>24 hours</strong>.</li>
   <li>Deletion cannot be undone. If you sign in again later with the same Google or Apple account, a new account is created and your previous records are not carried over.</li>
@@ -339,7 +441,7 @@
   <tr><td>Recipient (contact)</td><td>Fly.io, Inc. (support@fly.io, subject "Privacy Concerns")</td></tr>
   <tr><td>Country</td><td>United States (Virginia)</td></tr>
   <tr><td>When and how</td><td>Transmitted over the network whenever you use online mode</td></tr>
-  <tr><td>Data</td><td>Google and Apple account identifiers, nickname, game records, rating records (including season records and season rewards), sign-in tokens (hashed), Apple sign-in token (encrypted)</td></tr>
+  <tr><td>Data</td><td>Google and Apple account identifiers, nickname, game records, rating records (including season records and season rewards), friends lists, room invitation records, friend link codes and link use records, push notification tokens, sign-in tokens (hashed), Apple sign-in token (encrypted)</td></tr>
   <tr><td>Purpose</td><td>Server and database hosting</td></tr>
   <tr><td>Retention</td><td>Same as "Retention and deletion" above</td></tr>
   <tr><td>How to refuse</td><td>Do not use online mode; offline modes remain available</td></tr>
@@ -354,12 +456,22 @@
   <tr><td>Retention</td><td>According to Apple's privacy policy</td></tr>
   <tr><td>How to refuse</td><td>Sign in with Google instead, or do not use online mode</td></tr>
 </table></div>
+<div class="table-wrap"><table>
+  <tr><th>Item</th><th>Details (friend alerts)</th></tr>
+  <tr><td>Recipient (contact)</td><td>Google LLC — Firebase Cloud Messaging (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>)</td></tr>
+  <tr><td>Country</td><td>United States</td></tr>
+  <tr><td>When and how</td><td>Transmitted over the network when the app gets or refreshes its notification token as it starts (including in offline modes), and when our server sends a friend alert</td></tr>
+  <tr><td>Data</td><td>The push notification token and the app information needed to issue it (such as the Firebase installation ID), the alert title and text (including the sender's nickname), the sender's internal number, and the alert type and where tapping it leads (such as a room number)</td></tr>
+  <tr><td>Purpose</td><td>Delivering friend alerts (on iOS, through Firebase to the Apple Push Notification service)</td></tr>
+  <tr><td>Retention</td><td>According to Google's privacy policy (an alert not delivered within 5 minutes is discarded)</td></tr>
+  <tr><td>How to refuse</td><td>Turn off [Friend alerts] on the Friends screen or turn off notifications in your device settings, and no alerts are sent. Because the app gets the notification token when it starts, you would need to delete the app to avoid the token being issued at all</td></tr>
+</table></div>
 <p>On Android, the app downloads the Sign in with Apple button image shown on the sign-in screen from Apple's server (appleid.cdn-apple.com) once, stores it on the device and downloads it again every 30 days. Even if you do not choose Apple sign-in, this sends your device's IP address and the screen language and button size and color to Apple. No cookies or account information are sent.</p>
 <p>The app occasionally shows a prompt asking you to rate it; the prompt is shown by Google Play (Android) or the App Store (iOS). Ratings and reviews are handled under Google's and Apple's policies, and neither the app nor our server can tell whether you rated the app in that prompt or what rating you gave.</p>
 <p>Ads are served by Google AdMob; that data is handled as described under "Advertising (Google AdMob)".</p>
 
 <h2>6. Advertising (Google AdMob)</h2>
-<p>The app shows Google AdMob ads: banner ads on screen, and rewarded ads that you choose to watch in A.I. matches (watch an ad to undo a move). To serve ads, Google may collect and process:</p>
+<p>The app shows Google AdMob ads: banner ads on screen, and rewarded ads that you choose to watch in A.I. matches (watch an ad to undo a move, or to erase an A.I. match from your record with [Erase record]). To serve ads, Google may collect and process:</p>
 <ul>
   <li>Device identifiers such as the advertising ID</li>
   <li>IP address (which may be used to estimate approximate location)</li>
@@ -395,6 +507,10 @@
   <li>Match numbers for which the voided-match notice has already been shown (so it is not shown again)</li>
   <li>To decide when to ask you to rate the app: the number of finished matches, the number of days you used the app, the last day you used it and the last day you were asked</li>
   <li>For the first-match placement tip: how many moves you have placed so far</li>
+  <li>Sound on/off setting</li>
+  <li>The number of the waiting room you were in, used to tell you whether a match in that room started and was then voided while the app was closed</li>
+  <li>(Android) A friend link code received through a link whose add-friend prompt you have not opened yet, and a record that the install referrer has already been read</li>
+  <li>The [Friend alerts] on/off setting and a record of whether notification permission has already been requested</li>
   <li>The in-app player name used in Bluetooth mode (Android app 4.3 and later, iOS app). On Android it is not included in backup or device transfer; on iOS it may be included in device backups (such as iCloud) and device transfer.</li>
 </ul>
 <p>It is deleted when you uninstall the app or clear its data. If Android backup is enabled, saved games and help settings may be included in your Google account backup, which is governed by Google's backup policy. <strong>Sign-in tokens are excluded from backup and device transfer</strong>, so they are never copied to another device.</p>
@@ -419,7 +535,7 @@
 <ul>
   <li><strong>Storage on the device:</strong> App settings such as saved games, whether help has been shown and the Bluetooth player name are stored on the device (UserDefaults) and may be included in iCloud or computer backups and in device transfer. <strong>The online-mode sign-in token is stored in the Keychain as "this device only" (ThisDeviceOnly) and is not included in backups or device transfer.</strong></li>
   <li><strong>Bluetooth player name:</strong> It starts as the first 14 characters of the device name, which is usually "iPhone".</li>
-  <li><strong>Permissions:</strong> The iOS app asks only for Bluetooth (when you first open the Bluetooth match screen) and tracking (App Tracking Transparency).</li>
+  <li><strong>Permissions:</strong> The iOS app asks for Bluetooth (when you first open the Bluetooth match screen), tracking (App Tracking Transparency) and notifications (the first time you add a friend or create an invite link, and when you turn on [Friend alerts]).</li>
   <li><strong>App information sent to the server:</strong> as described under "Information collected in online mode" (ios/build number).</li>
   <li><strong>Ad tracking consent:</strong> On first launch, the app first shows iOS's tracking permission prompt (App Tracking Transparency), and then, in regions that require consent (such as the EEA, the UK and Switzerland), asks for consent through Google UMP. If you allow tracking, personalized ads are shown using the advertising identifier (IDFA); if you do not, ads are shown without using the advertising identifier (IDFA). Either way, all features of the app work the same. You can change your choice at any time in Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
 </ul>
@@ -429,7 +545,7 @@
 
 <h2>12. Your rights</h2>
 <ul>
-  <li>Online mode: you can view your own information (nickname, records, rating and rank, season records and season rewards, linked sign-ins) in the app, change your nickname, and request deletion of your account and data through the paths under "Deleting your account and data".</li>
+  <li>Online mode: you can view your own information (nickname, records and the rating change for each match, rating and rank, season records and season rewards, friends list and who added you, linked sign-ins) in the app, change your nickname, and request deletion of your account and data through the paths under "Deleting your account and data".</li>
   <li>Data stored on your device can be removed by uninstalling the app or clearing its data.</li>
   <li>Advertising data can be managed as described under "Advertising (Google AdMob)" and in Google's documentation.</li>
   <li>For any other request to access, correct or delete your data, please use the contact below.</li>
@@ -437,7 +553,7 @@
 
 <h2>13. Changes</h2>
 <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
-<p>Previous effective dates: September 29, 2026; October 22, 2026; October 28, 2026; November 3, 2026; November 9, 2026</p>
+<p>Previous effective dates: September 29, 2026; October 22, 2026; October 28, 2026; November 3, 2026; November 9, 2026; November 21, 2026</p>
 
 <h2>14. Contact</h2>
 <p>khgkjg12 · khgkjg12dev@gmail.com</p>
