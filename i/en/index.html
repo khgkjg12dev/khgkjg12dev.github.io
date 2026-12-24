@@ -17,7 +17,6 @@
   <body class="lp-on">
     <div class="lp" id="land">
       <div class="lp-title"><img src="/assets/land/title_frame.webp" alt=""><img class="t" src="/assets/land/title_en.webp" alt="Gomoku Board"></div>
-      <div class="lp-board" aria-hidden="true" id="bd"></div>
       <main class="lp-card">
         <h1>Your friend wants<br>to play a game!</h1>
         <p class="lp-lede">Add them as a friend on Gomoku Board and play together.</p>
@@ -43,11 +42,6 @@
       q = decodeURIComponent(q.split("&")[0]).replace(/^\//, "");
       var c = q.toUpperCase().replace(/-/g, "");
       var ok = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(c);
-      var b = document.getElementById("bd"), u = 130 / 7, o = 9;
-      [[3,3,"b"],[4,3,"w"],[3,4,"b"],[2,2,"w"],[4,4,"b"],[5,2,"w"],[2,5,"b"],[4,5,"w"]].forEach(function (p) {
-        var i = document.createElement("i"); i.className = p[2];
-        i.style.left = (o + p[0] * u - 7.5) + "px"; i.style.top = (o + p[1] * u - 7.5) + "px"; b.appendChild(i);
-      });
       // 아이폰이면 App Store 단추를 위로(둘 다 늘 보임)
       if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
         var st = document.getElementById("store"), pl = document.getElementById("play"), io = document.getElementById("ios");
