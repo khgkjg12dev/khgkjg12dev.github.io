@@ -2,82 +2,66 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Liên kết bạn bè Bàn Cờ Caro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bàn Cờ Caro — Bạn bè rủ bạn chơi một ván</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/assets/gomoku-icon.png" />
-    <link rel="stylesheet" href="/style.css" />
-    <meta property="og:title" content="Bàn Cờ Caro" />
-    <meta property="og:description" content="Một người bạn mời bạn chơi cùng trên Bàn Cờ Caro." />
+    <link rel="stylesheet" href="/i/land.css" />
+    <meta property="og:title" content="Bạn bè rủ bạn chơi một ván Bàn Cờ Caro!" />
+    <meta property="og:description" content="Mở liên kết để kết bạn với người gửi trên Bàn Cờ Caro." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://khgkjg12dev.github.io/assets/og-link-vi.jpg" />
+    <meta property="og:image" content="https://khgkjg12dev.github.io/assets/og-play-vi.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
   </head>
-  <body>
-    <div class="wrap">
-      <header class="site-head">
-        <p class="site-title"><a href="/">khgkjg12dev</a></p>
-      </header>
-
-      <main class="card" id="nf" hidden>
-        <h1>페이지를 찾을 수 없어요</h1>
-        <p lang="ko">주소가 바뀌었거나 없는 페이지예요.</p>
-        <p lang="en">This page doesn't exist, or its address has changed.</p>
-        <ul class="links">
-          <li><a href="/">홈 · Home</a></li>
-          <li>
-            <a href="/gomoku/privacy/"
-              >오목판 개인정보처리방침 · Privacy Policy</a
-            >
-          </li>
-          <li>
-            <a href="/gomoku/terms/">오목판 이용약관 · Terms of Service</a>
-          </li>
-        </ul>
+  <body class="lp-on">
+    <div class="lp" id="land">
+      <div class="lp-title"><img src="/assets/land/title_frame.webp" alt=""><img class="t" src="/assets/land/title_vi.webp" alt="Bàn Cờ Caro"></div>
+      <div class="lp-board" aria-hidden="true" id="bd"></div>
+      <main class="lp-card">
+        <h1>Bạn bè rủ bạn<br>chơi một ván!</h1>
+        <p class="lp-lede">Kết bạn trên Bàn Cờ Caro và cùng chơi nhé.</p>
+        <div class="lp-code" id="codeRow"><b id="code" aria-label="Mã"></b><button class="lp-copy" id="copy" type="button">Sao chép mã</button><span class="lp-ok" id="copied" hidden>Đã sao chép</span></div>
+        <div class="lp-store" id="store">
+          <a id="play" href="https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku">Tải trên Google Play</a>
+          <a id="ios" class="alt" href="https://apps.apple.com/app/id6825768193">Tải trên App Store</a>
+        </div>
       </main>
-
-      <!-- C455-17 자랑·초대 링크 착륙(앱이 없거나 앱 안 브라우저로 열린 때). 이 쪽은 /i/?/<코드>(서버 url 꼴)·/i/?c=<코드>(200 응답 — 카톡 등 미리보기용). 코드가 없거나 틀리면 코드 줄만 숨김. -->
-      <main class="card" id="land">
-        <h1>Liên kết bạn bè Bàn Cờ Caro</h1>
-        <p>Một người bạn mời bạn chơi cùng trên Bàn Cờ Caro.</p>
-        <p class="code" id="code" aria-label="Mã"></p>
-        <p><button type="button" id="copy">Sao chép mã</button> <span id="copied" hidden>Đã sao chép</span></p>
-        <ol>
-          <li>Hãy cài ứng dụng Bàn Cờ Caro.
-            <ul class="links">
-              <li><a id="play" href="https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku">Google Play</a></li>
-              <li><a href="https://apps.apple.com/app/id6825768193">App Store</a></li>
-            </ul>
-          </li>
-          <li>Trong ứng dụng, mở màn hình Bạn bè → ‘Thêm bằng mã’ rồi nhập mã ở trên.</li>
-        </ol>
-        <p class="note">Nếu bạn đã có ứng dụng mà vẫn thấy trang này, liên kết đã mở trong trình duyệt của ứng dụng trò chuyện. Hãy mở ứng dụng và nhập mã vào ‘Thêm bằng mã’.</p>
-      </main>
-      <script>
-        (function () {
-          var s = location.search.replace(/^\?/, "");
-          // 꼴: ?/CODE(서버 url) · ?c=CODE · ?c=/CODE
-          var q = s.indexOf("c=") === 0 ? s.slice(2) : s;
-          q = decodeURIComponent(q.split("&")[0]).replace(/^\//, "");
-          var c = q.toUpperCase().replace(/-/g, "");
-          if (!/^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(c)) {
-            document.getElementById("code").hidden = true;
-            document.getElementById("copy").parentNode.hidden = true;
-            return;
-          }
-          document.getElementById("code").textContent = c.slice(0, 4) + "-" + c.slice(4);
-          document.getElementById("play").href =
-            "https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku&referrer=" +
-            encodeURIComponent("code=" + c);
-          document.getElementById("copy").addEventListener("click", function () {
-            var done = function () { document.getElementById("copied").hidden = false; };
-            if (navigator.clipboard) navigator.clipboard.writeText(c).then(done, function () {});
-          });
-        })();
-      </script>
-
-      <footer class="site-foot">© 2026 khgkjg12</footer>
+      <section class="lp-steps">
+        <h2>Android</h2>
+        <p>Nếu cài lần đầu bằng nút [Tải trên Google Play] ở trên, sau khi đăng nhập sẽ hiện ngay cửa sổ hỏi bạn có muốn kết bạn không.</p>
+        <h2>iPhone</h2>
+        <p>Cài ứng dụng, đăng nhập rồi vào <b>Bạn bè → Thêm bằng mã</b> và nhập mã.</p>
+        <p><small>Nếu đã có ứng dụng mà vẫn thấy trang này, liên kết đang mở trong trình duyệt của ứng dụng chat. Hãy mở ứng dụng và nhập mã ở ‘Thêm bằng mã’.</small></p>
+      </section>
+      <footer class="lp-foot">© 2026 khgkjg12 · <a href="/gomoku/privacy/">Chính sách quyền riêng tư</a></footer>
     </div>
+    <script>
+    (function () {
+      var s = location.search.replace(/^\?/, "");
+      var q = s.indexOf("c=") === 0 ? s.slice(2) : s;
+      q = decodeURIComponent(q.split("&")[0]).replace(/^\//, "");
+      var c = q.toUpperCase().replace(/-/g, "");
+      var ok = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(c);
+      var b = document.getElementById("bd"), u = 130 / 7, o = 9;
+      [[3,3,"b"],[4,3,"w"],[3,4,"b"],[2,2,"w"],[4,4,"b"],[5,2,"w"],[2,5,"b"],[4,5,"w"]].forEach(function (p) {
+        var i = document.createElement("i"); i.className = p[2];
+        i.style.left = (o + p[0] * u - 7.5) + "px"; i.style.top = (o + p[1] * u - 7.5) + "px"; b.appendChild(i);
+      });
+      // 아이폰이면 App Store 단추를 위로(둘 다 늘 보임)
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+        var st = document.getElementById("store"), pl = document.getElementById("play"), io = document.getElementById("ios");
+        st.insertBefore(io, pl); io.className = ""; pl.className = "alt";
+      }
+      if (!ok) { document.getElementById("codeRow").hidden = true; return; }
+      document.getElementById("code").textContent = c.slice(0, 4) + "-" + c.slice(4);
+      document.getElementById("play").href =
+        "https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku&referrer=" + encodeURIComponent("code=" + c);
+      document.getElementById("copy").addEventListener("click", function () {
+        var done = function () { document.getElementById("copied").hidden = false; };
+        if (navigator.clipboard) navigator.clipboard.writeText(c).then(done, function () {});
+      });
+    })();
+    </script>
   </body>
 </html>

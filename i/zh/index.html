@@ -1,83 +1,67 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>五子棋盤好友連結</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>五子棋盤 — 好友邀你來下一盤</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/assets/gomoku-icon.png" />
-    <link rel="stylesheet" href="/style.css" />
-    <meta property="og:title" content="五子棋盤" />
-    <meta property="og:description" content="好友邀請你一起在五子棋盤下棋。" />
+    <link rel="stylesheet" href="/i/land.css" />
+    <meta property="og:title" content="好友邀你在五子棋盤下一盤！" />
+    <meta property="og:description" content="打開連結，就能把傳送者加為五子棋盤好友。" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://khgkjg12dev.github.io/assets/og-link-zh.jpg" />
+    <meta property="og:image" content="https://khgkjg12dev.github.io/assets/og-play-zh.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
   </head>
-  <body>
-    <div class="wrap">
-      <header class="site-head">
-        <p class="site-title"><a href="/">khgkjg12dev</a></p>
-      </header>
-
-      <main class="card" id="nf" hidden>
-        <h1>페이지를 찾을 수 없어요</h1>
-        <p lang="ko">주소가 바뀌었거나 없는 페이지예요.</p>
-        <p lang="en">This page doesn't exist, or its address has changed.</p>
-        <ul class="links">
-          <li><a href="/">홈 · Home</a></li>
-          <li>
-            <a href="/gomoku/privacy/"
-              >오목판 개인정보처리방침 · Privacy Policy</a
-            >
-          </li>
-          <li>
-            <a href="/gomoku/terms/">오목판 이용약관 · Terms of Service</a>
-          </li>
-        </ul>
+  <body class="lp-on">
+    <div class="lp" id="land">
+      <div class="lp-title"><img src="/assets/land/title_frame.webp" alt=""><img class="t" src="/assets/land/title_zh.webp" alt="五子棋盤"></div>
+      <div class="lp-board" aria-hidden="true" id="bd"></div>
+      <main class="lp-card">
+        <h1>好友邀你<br>來下一盤！</h1>
+        <p class="lp-lede">在五子棋盤加為好友，一起下棋吧。</p>
+        <div class="lp-code" id="codeRow"><b id="code" aria-label="代碼"></b><button class="lp-copy" id="copy" type="button">複製代碼</button><span class="lp-ok" id="copied" hidden>已複製</span></div>
+        <div class="lp-store" id="store">
+          <a id="play" href="https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku">前往 Google Play 下載</a>
+          <a id="ios" class="alt" href="https://apps.apple.com/app/id6825768193">前往 App Store 下載</a>
+        </div>
       </main>
-
-      <!-- C455-17 자랑·초대 링크 착륙(앱이 없거나 앱 안 브라우저로 열린 때). 이 쪽은 /i/?/<코드>(서버 url 꼴)·/i/?c=<코드>(200 응답 — 카톡 등 미리보기용). 코드가 없거나 틀리면 코드 줄만 숨김. -->
-      <main class="card" id="land">
-        <h1>五子棋盤好友連結</h1>
-        <p>好友邀請你一起在五子棋盤下棋。</p>
-        <p class="code" id="code" aria-label="代碼"></p>
-        <p><button type="button" id="copy">複製代碼</button> <span id="copied" hidden>已複製</span></p>
-        <ol>
-          <li>請安裝五子棋盤 App。
-            <ul class="links">
-              <li><a id="play" href="https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku">Google Play</a></li>
-              <li><a href="https://apps.apple.com/app/id6825768193">App Store</a></li>
-            </ul>
-          </li>
-          <li>在 App 的好友畫面 →「用代碼加好友」輸入上方代碼。</li>
-        </ol>
-        <p class="note">如果已安裝 App 卻看到這個畫面，表示連結是在聊天 App 的內建瀏覽器中開啟。請打開 App，在「用代碼加好友」輸入代碼。</p>
-      </main>
-      <script>
-        (function () {
-          var s = location.search.replace(/^\?/, "");
-          // 꼴: ?/CODE(서버 url) · ?c=CODE · ?c=/CODE
-          var q = s.indexOf("c=") === 0 ? s.slice(2) : s;
-          q = decodeURIComponent(q.split("&")[0]).replace(/^\//, "");
-          var c = q.toUpperCase().replace(/-/g, "");
-          if (!/^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(c)) {
-            document.getElementById("code").hidden = true;
-            document.getElementById("copy").parentNode.hidden = true;
-            return;
-          }
-          document.getElementById("code").textContent = c.slice(0, 4) + "-" + c.slice(4);
-          document.getElementById("play").href =
-            "https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku&referrer=" +
-            encodeURIComponent("code=" + c);
-          document.getElementById("copy").addEventListener("click", function () {
-            var done = function () { document.getElementById("copied").hidden = false; };
-            if (navigator.clipboard) navigator.clipboard.writeText(c).then(done, function () {});
-          });
-        })();
-      </script>
-
-      <footer class="site-foot">© 2026 khgkjg12</footer>
+      <section class="lp-steps">
+        <h2>Android</h2>
+        <p>第一次從上方［前往 Google Play 下載］安裝並登入後，會立刻跳出是否加為好友的確認視窗。</p>
+        <h2>iPhone</h2>
+        <p>安裝 App 並登入後，到<b>好友 → 用代碼加好友</b>輸入代碼。</p>
+        <p><small>如果已經有 App 卻看到這個畫面，代表連結是在聊天 App 內的瀏覽器開啟的。請打開 App，在「用代碼加好友」輸入代碼。</small></p>
+      </section>
+      <footer class="lp-foot">© 2026 khgkjg12 · <a href="/gomoku/privacy/">隱私權政策</a></footer>
     </div>
+    <script>
+    (function () {
+      var s = location.search.replace(/^\?/, "");
+      var q = s.indexOf("c=") === 0 ? s.slice(2) : s;
+      q = decodeURIComponent(q.split("&")[0]).replace(/^\//, "");
+      var c = q.toUpperCase().replace(/-/g, "");
+      var ok = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(c);
+      var b = document.getElementById("bd"), u = 130 / 7, o = 9;
+      [[3,3,"b"],[4,3,"w"],[3,4,"b"],[2,2,"w"],[4,4,"b"],[5,2,"w"],[2,5,"b"],[4,5,"w"]].forEach(function (p) {
+        var i = document.createElement("i"); i.className = p[2];
+        i.style.left = (o + p[0] * u - 7.5) + "px"; i.style.top = (o + p[1] * u - 7.5) + "px"; b.appendChild(i);
+      });
+      // 아이폰이면 App Store 단추를 위로(둘 다 늘 보임)
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+        var st = document.getElementById("store"), pl = document.getElementById("play"), io = document.getElementById("ios");
+        st.insertBefore(io, pl); io.className = ""; pl.className = "alt";
+      }
+      if (!ok) { document.getElementById("codeRow").hidden = true; return; }
+      document.getElementById("code").textContent = c.slice(0, 4) + "-" + c.slice(4);
+      document.getElementById("play").href =
+        "https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku&referrer=" + encodeURIComponent("code=" + c);
+      document.getElementById("copy").addEventListener("click", function () {
+        var done = function () { document.getElementById("copied").hidden = false; };
+        if (navigator.clipboard) navigator.clipboard.writeText(c).then(done, function () {});
+      });
+    })();
+    </script>
   </body>
 </html>

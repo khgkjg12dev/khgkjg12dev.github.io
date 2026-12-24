@@ -2,82 +2,66 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>오목판 친구 링크</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>오목판 — 친구가 한 판 두자고 해요</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/assets/gomoku-icon.png" />
-    <link rel="stylesheet" href="/style.css" />
-    <meta property="og:title" content="오목판" />
-    <meta property="og:description" content="친구가 오목판에서 같이 두자고 보냈어요." />
+    <link rel="stylesheet" href="/i/land.css" />
+    <meta property="og:title" content="친구가 오목판에서 한 판 두자고 해요!" />
+    <meta property="og:description" content="링크를 열면 보낸 친구를 오목판 친구로 추가할 수 있어요." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://khgkjg12dev.github.io/assets/og-link.jpg" />
+    <meta property="og:image" content="https://khgkjg12dev.github.io/assets/og-play-ko.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
   </head>
-  <body>
-    <div class="wrap">
-      <header class="site-head">
-        <p class="site-title"><a href="/">khgkjg12dev</a></p>
-      </header>
-
-      <main class="card" id="nf" hidden>
-        <h1>페이지를 찾을 수 없어요</h1>
-        <p lang="ko">주소가 바뀌었거나 없는 페이지예요.</p>
-        <p lang="en">This page doesn't exist, or its address has changed.</p>
-        <ul class="links">
-          <li><a href="/">홈 · Home</a></li>
-          <li>
-            <a href="/gomoku/privacy/"
-              >오목판 개인정보처리방침 · Privacy Policy</a
-            >
-          </li>
-          <li>
-            <a href="/gomoku/terms/">오목판 이용약관 · Terms of Service</a>
-          </li>
-        </ul>
+  <body class="lp-on">
+    <div class="lp" id="land">
+      <div class="lp-title"><img src="/assets/land/title_frame.webp" alt=""><img class="t" src="/assets/land/title_ko.webp" alt="오목판"></div>
+      <div class="lp-board" aria-hidden="true" id="bd"></div>
+      <main class="lp-card">
+        <h1>친구가 한 판<br>두자고 해요!</h1>
+        <p class="lp-lede">오목판에서 친구로 추가하고 같이 둬요.</p>
+        <div class="lp-code" id="codeRow"><b id="code" aria-label="코드"></b><button class="lp-copy" id="copy" type="button">코드 복사</button><span class="lp-ok" id="copied" hidden>복사했어요</span></div>
+        <div class="lp-store" id="store">
+          <a id="play" href="https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku">Google Play에서 받기</a>
+          <a id="ios" class="alt" href="https://apps.apple.com/app/id6825768193">App Store에서 받기</a>
+        </div>
       </main>
-
-      <!-- C455-17 자랑·초대 링크 착륙(앱이 없거나 앱 안 브라우저로 열린 때). 이 쪽은 /i/?/<코드>(서버 url 꼴)·/i/?c=<코드>(200 응답 — 카톡 등 미리보기용). 코드가 없거나 틀리면 코드 줄만 숨김. -->
-      <main class="card" id="land">
-        <h1>오목판 친구 링크</h1>
-        <p>친구가 오목판에서 같이 두자고 보냈어요.</p>
-        <p class="code" id="code" aria-label="코드"></p>
-        <p><button type="button" id="copy">코드 복사</button> <span id="copied" hidden>복사했어요</span></p>
-        <ol>
-          <li>오목판 앱을 깔아 주세요.
-            <ul class="links">
-              <li><a id="play" href="https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku">Google Play</a></li>
-              <li><a href="https://apps.apple.com/app/id6825768193">App Store</a></li>
-            </ul>
-          </li>
-          <li>앱에서 친구 화면 → ‘코드로 추가’에 위 코드를 넣어 주세요.</li>
-        </ol>
-        <p class="note">앱이 있는데 이 화면이 보이면 채팅 앱 안 브라우저로 열린 거예요. 앱을 열고 ‘코드로 추가’에 코드를 넣어 주세요.</p>
-      </main>
-      <script>
-        (function () {
-          var s = location.search.replace(/^\?/, "");
-          // 꼴: ?/CODE(서버 url) · ?c=CODE · ?c=/CODE
-          var q = s.indexOf("c=") === 0 ? s.slice(2) : s;
-          q = decodeURIComponent(q.split("&")[0]).replace(/^\//, "");
-          var c = q.toUpperCase().replace(/-/g, "");
-          if (!/^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(c)) {
-            document.getElementById("code").hidden = true;
-            document.getElementById("copy").parentNode.hidden = true;
-            return;
-          }
-          document.getElementById("code").textContent = c.slice(0, 4) + "-" + c.slice(4);
-          document.getElementById("play").href =
-            "https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku&referrer=" +
-            encodeURIComponent("code=" + c);
-          document.getElementById("copy").addEventListener("click", function () {
-            var done = function () { document.getElementById("copied").hidden = false; };
-            if (navigator.clipboard) navigator.clipboard.writeText(c).then(done, function () {});
-          });
-        })();
-      </script>
-
-      <footer class="site-foot">© 2026 khgkjg12</footer>
+      <section class="lp-steps">
+        <h2>안드로이드</h2>
+        <p>위 [Google Play에서 받기]로 처음 깔고 로그인하면 친구로 추가할지 묻는 창이 바로 떠요.</p>
+        <h2>아이폰</h2>
+        <p>앱을 깔고 로그인한 뒤 <b>친구 → 코드로 추가</b>에 코드를 넣어요.</p>
+        <p><small>앱이 이미 있는데 이 화면이 보이면 채팅 앱 안 브라우저로 열린 거예요. 앱을 열고 ‘코드로 추가’에 코드를 넣어 주세요.</small></p>
+      </section>
+      <footer class="lp-foot">© 2026 khgkjg12 · <a href="/gomoku/privacy/">개인정보처리방침</a></footer>
     </div>
+    <script>
+    (function () {
+      var s = location.search.replace(/^\?/, "");
+      var q = s.indexOf("c=") === 0 ? s.slice(2) : s;
+      q = decodeURIComponent(q.split("&")[0]).replace(/^\//, "");
+      var c = q.toUpperCase().replace(/-/g, "");
+      var ok = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(c);
+      var b = document.getElementById("bd"), u = 130 / 7, o = 9;
+      [[3,3,"b"],[4,3,"w"],[3,4,"b"],[2,2,"w"],[4,4,"b"],[5,2,"w"],[2,5,"b"],[4,5,"w"]].forEach(function (p) {
+        var i = document.createElement("i"); i.className = p[2];
+        i.style.left = (o + p[0] * u - 7.5) + "px"; i.style.top = (o + p[1] * u - 7.5) + "px"; b.appendChild(i);
+      });
+      // 아이폰이면 App Store 단추를 위로(둘 다 늘 보임)
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+        var st = document.getElementById("store"), pl = document.getElementById("play"), io = document.getElementById("ios");
+        st.insertBefore(io, pl); io.className = ""; pl.className = "alt";
+      }
+      if (!ok) { document.getElementById("codeRow").hidden = true; return; }
+      document.getElementById("code").textContent = c.slice(0, 4) + "-" + c.slice(4);
+      document.getElementById("play").href =
+        "https://play.google.com/store/apps/details?id=com.khgkjg12.gomoku&referrer=" + encodeURIComponent("code=" + c);
+      document.getElementById("copy").addEventListener("click", function () {
+        var done = function () { document.getElementById("copied").hidden = false; };
+        if (navigator.clipboard) navigator.clipboard.writeText(c).then(done, function () {});
+      });
+    })();
+    </script>
   </body>
 </html>
